@@ -1,0 +1,37 @@
+name: Supabase Keep-Alive Ping
+
+on:
+  push:
+    branches:
+      - feat/supabase-cloudflare
+    paths:
+      - ".github/workflows/supabase-keepalive.yml"
+  schedule:
+    # Runs every Monday and Thursday at 09:00 UTC (well inside Supabase's 7-day inactivity window)
+    - cron: "0 9 * * 1,4"
+  workflow_dispatch: # Allows manual one-click testing in the GitHub Actions tab
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Supabase starter groups table
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || vars.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Error: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY must be set in GitHub Actions Secrets or Variables."
+            exit 1
+          fi
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${SUPABASE_URL}/rest/v1/groups?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+          echo "Supabase REST ping HTTP status: ${STATUS}"
+          if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ]; then
+            echo "Supabase database is active and healthy."
+          else
+            echo "Unexpected HTTP status ${STATUS} from Supabase."
+            exit 1
+          fi
