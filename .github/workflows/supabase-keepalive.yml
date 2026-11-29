@@ -1,6 +1,11 @@
 name: Supabase Keep-Alive Ping
 
 on:
+  push:
+    branches:
+      - feat/supabase-cloudflare
+    paths:
+      - ".github/workflows/supabase-keepalive.yml"
   schedule:
     # Runs every Monday and Thursday at 09:00 UTC (well inside Supabase's 7-day inactivity window)
     - cron: "0 9 * * 1,4"
