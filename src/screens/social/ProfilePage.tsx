@@ -1,10 +1,7 @@
 /**
  * Owner: Ali
- * Purpose: ProfilePage screen (/me)
+ * Purpose: ProfilePage screen (/me) — 2-column asymmetric athletic dashboard (65% main + 35% telemetry rail)
  * FRs: FR-41, FR-52
- * Edited: Mohamed (task 17, badges link)
- * Edited: Toufic (#143, private "This week" card under Start Workout)
- * Edited: Mohamed (task 22, Today ring in the name card and Recent workouts under it; pulse line on Start Workout)
  * Contract: signatures below are LOCKED (RULES.md section 2). Implement the bodies only.
  */
 
@@ -49,7 +46,7 @@ export default function ProfilePage(): ReactElement {
   }
 
   const resetAction = isSupabaseConfigured() ? null : (
-    <div className="card social-panel profile-reset-card">
+    <div className="card social-panel profile-reset-card profile-main-col">
       <p className="social-meta">Resetting restores the current demo data and clears local activity. Your registered account and profile are kept.</p>
       <button className="btn btn-secondary" type="button" onClick={resetDemo} disabled={resetStatus === "pending"}>
         {resetStatus === "pending" ? "Resetting…" : "Reset demo data"}
@@ -76,22 +73,22 @@ export default function ProfilePage(): ReactElement {
   const completed = results.filter((result) => result.completed);
   const points = completed.reduce((total, result) => total + result.totalPoints, 0);
   const badges = store.listBadges(profile.id);
+  const featuredDance = [...store.listDances()].sort((a, b) => b.popularity - a.popularity)[0];
+
   return (
-    <section className="social-page" aria-labelledby="profile-title">
-      <header className="card social-panel health-profile-head">
-        <HealthToday />
-        <div className="profile-hero-identity">
-          <span className="profile-hero-avatar" aria-hidden="true">{initialOf(profile.displayName)}</span>
-          <div className="profile-hero-text">
-            <p className="page-eyebrow">ATHLETE PROFILE</p>
+    <section className="profile-dashboard" aria-labelledby="profile-title">
+      <header className="card profile-header-strip">
+        <div className="profile-strip-who">
+          <span className="profile-strip-avatar" aria-hidden="true">{initialOf(profile.displayName)}</span>
+          <div className="profile-strip-id">
             <h1 id="profile-title">{profile.displayName}</h1>
-            <div className="profile-hero-sub">
+            <div className="profile-strip-meta">
               <p className="social-meta">{displayHandle(profile.handle)}</p>
               <span className="badge">{modeLabel(profile.mode)}</span>
             </div>
           </div>
         </div>
-        <dl className="social-stats">
+        <dl className="profile-strip-stats">
           <div><dt>Total points</dt><dd>{points.toLocaleString()}</dd></div>
           <div><dt>Completed dances</dt><dd>{completed.length}</dd></div>
         </dl>
@@ -102,7 +99,10 @@ export default function ProfilePage(): ReactElement {
           <path d="M0 20H60L66 8L72 32L78 2L86 38L92 20H120L128 14L136 20H200" />
         </svg>
         <span className="profile-start-copy">
-          <span className="profile-start-eyebrow">READY TO MOVE</span>
+          <span className="profile-start-status">
+            <span className="profile-start-dot" aria-hidden="true" />
+            CAMERA + WATCH READY{featuredDance ? ` · UP NEXT: ${featuredDance.title.toUpperCase()}` : ""}
+          </span>
           <strong>Start Workout</strong>
           <span>Pick a dance and get moving</span>
         </span>
@@ -111,10 +111,18 @@ export default function ProfilePage(): ReactElement {
         </span>
       </Link>
 
-      <WeeklyGoalCard results={results} hrMax={maxHeartRate(profile)} />
-      <RecentWorkouts />
+      <aside className="profile-telemetry-rail" aria-label="Daily and weekly telemetry">
+        <div className="card profile-today-card">
+          <HealthToday />
+        </div>
+        <WeeklyGoalCard results={results} hrMax={maxHeartRate(profile)} />
+      </aside>
 
-      <section className="card social-panel" aria-labelledby="profile-badges-title">
+      <div className="profile-main-col">
+        <RecentWorkouts />
+      </div>
+
+      <section className="card social-panel profile-main-col" aria-labelledby="profile-badges-title">
         <div className="badges-card-head">
           <h2 id="profile-badges-title"><Link to="/badges">Badges</Link></h2>
           <Link to="/badges">See all →</Link>
@@ -122,13 +130,13 @@ export default function ProfilePage(): ReactElement {
         {badges.length > 0 ? (
           <ul className="badges-mini-list">
             {badges.map(({ badgeId }) => (
-              <li key={badgeId} className="badges-mini-pill"><BadgeIcon id={badgeId} earned size={36} />{badgeNames[badgeId]}</li>
+              <li key={badgeId} className="badges-mini-pill"><BadgeIcon id={badgeId} earned size={34} />{badgeNames[badgeId]}</li>
             ))}
           </ul>
         ) : <p className="social-meta">No badges earned yet.</p>}
       </section>
 
-      <section className="social-panel profile-posts-section" aria-labelledby="profile-posts-title">
+      <section className="social-panel profile-posts-section profile-main-col" aria-labelledby="profile-posts-title">
         <h2 id="profile-posts-title" className="profile-section-eyebrow">Your posts</h2>
         <SocialPosts key={resetVersion} viewerId={profile.id} authorId={profile.id} emptyMessage="You haven’t shared a dance yet." />
       </section>

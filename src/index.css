@@ -53,14 +53,14 @@
   --pulse-shadow-lg: 0 20px 44px -12px rgba(17, 17, 19, 0.2);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Concentric nested radii: 16px outer cards -> 12px inner panels -> 10px nested controls */
-  --pulse-radius: 16px;
-  --pulse-radius-md: 12px;
-  --pulse-radius-sm: 10px;
+  /* Tight concentric radii: 12px outer cards -> 8px nested panels and controls */
+  --pulse-radius: 12px;
+  --pulse-radius-md: 8px;
+  --pulse-radius-sm: 8px;
 
   --pulse-font-display: "Space Grotesk", "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --pulse-font-body: Inter, "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --pulse-rail-width: 224px;
+  --pulse-rail-width: 220px;
 
   font-family: var(--pulse-font-body);
   font-size: 16px;
@@ -195,9 +195,9 @@ label {
 .app-main {
   flex: 1;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
+  padding: 1.5rem 1.75rem 2.5rem;
 }
 
 /* Clean flat 4-item bottom tab bar on mobile. */
@@ -309,7 +309,7 @@ label {
   background: var(--pulse-surface);
   border: 1px solid var(--pulse-border);
   border-radius: var(--pulse-radius);
-  padding: 1.5rem;
+  padding: 1.25rem 1.5rem;
 }
 
 /* Standing / Seated segmented toggle: concentric 12px outer / 9px inner, flat hairline active pill. */

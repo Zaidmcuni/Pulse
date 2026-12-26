@@ -1,9 +1,8 @@
 /**
  * Owner: Mohamed
- * Purpose: "Who's dancing?" (/who): the front door. One tap for dancers remembered on this laptop,
- *          a password once for the others, a shared Guest, and a quick start with name, handle and mode.
+ * Purpose: "Who's dancing?" (/who): editorial Studio Check-In front door.
+ *          One tap for remembered dancers, instant Guest check-in, or create a dancer profile.
  * FRs: FR-01, FR-03, FR-02 (only names and handles are shown), NFR-06
- * Edited: Mohamed (task 25, green "signed in on this laptop" dot)
  */
 
 import { useEffect, useRef, useState, type FormEvent, type ReactElement } from "react";
@@ -17,9 +16,9 @@ import { displayHandle, initialOf, modeLabel } from "./switcherHelpers";
 import { GUEST_ID, guestProfile, handleTaken, quickStartProfile, validateQuickStart, type QuickErrors } from "./whoDancingLogic";
 import "./setup.css";
 
-const PICK_PULSE_MS = 200; // the picked avatar pulses, then the app moves on (display only)
+const PICK_PULSE_MS = 200;
 
-/** Green dot in a tile's top-right corner for dancers remembered on this laptop (FR-03). */
+/** Green dot for dancers remembered on this laptop (FR-03). */
 function SignedInDot(): ReactElement {
   return (
     <>
@@ -60,7 +59,6 @@ export default function WhoIsDancing(): ReactElement {
   const anyRemembered = allDancers.some((d) => d.remembered);
   const go = (): void => { void navigate(from && from !== "/who" ? from : "/me", { replace: true }); };
 
-  /** Pulse the chosen tile's avatar, then hand over. Instant with reduced motion. */
   function handOver(tileId: string): void {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return go();
     if (handOverTimerRef.current !== null) {
@@ -117,67 +115,106 @@ export default function WhoIsDancing(): ReactElement {
 
   return (
     <main className="who">
-      <header className="who-head">
-        <div className="who-head-top">
-          <p className="who-brand">
-            <span className="app-brand-dot" aria-hidden="true" />
-            PULSE
-          </p>
-          <span className="who-tag">STUDIO CHECK-IN</span>
+      <div className="who-card">
+        <header className="who-head">
+          <div className="who-head-top">
+            <p className="who-brand">
+              <span className="app-brand-dot" aria-hidden="true" />
+              PULSE
+            </p>
+            <span className="who-ready-pill">
+              <span className="who-ready-dot" aria-hidden="true" />
+              WEBCAM &amp; WATCH READY
+            </span>
+          </div>
+          <h1 className="who-title">Who&rsquo;s dancing?</h1>
+          <p className="who-pitch">Dance along to a song. Your webcam and watch score you.</p>
+        </header>
+
+        <div className="who-body">
+          <ul className="who-actions-list" aria-label="Check-in options">
+            <li>
+              <button
+                type="button"
+                className={`who-action-row who-action-row--primary${picked === GUEST_ID ? " is-picked" : ""}`}
+                onClick={startGuest}
+              >
+                <span className="who-action-badge who-action-badge--accent" aria-hidden="true">G</span>
+                <span className="who-action-copy">
+                  <span className="who-action-eyebrow">CONTINUE AS GUEST</span>
+                  <strong className="who-action-title">Guest</strong>
+                  <span className="who-action-desc">Instant start · No account needed</span>
+                </span>
+                {guestRemembered && <SignedInDot />}
+                <span className="who-action-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                className={`who-action-row${creating ? " is-asking" : ""}`}
+                onClick={() => {
+                  if (isSupabaseConfigured()) {
+                    navigate("/signup");
+                    return;
+                  }
+                  setCreating(true);
+                  setAskingFor(null);
+                }}
+              >
+                <span className="who-action-badge" aria-hidden="true">+</span>
+                <span className="who-action-copy">
+                  <span className="who-action-eyebrow">CREATE DANCER PROFILE</span>
+                  <strong className="who-action-title">New dancer</strong>
+                  <span className="who-action-desc">
+                    {isSupabaseConfigured() ? "Create account to save scores & streaks" : "Save scores, badges & streaks"}
+                  </span>
+                </span>
+                <span className="who-action-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+          </ul>
+
+          {dancers.length > 0 && (
+            <section className="who-roster" aria-label="Dancers on this studio device">
+              <div className="who-roster-head">
+                <p className="who-roster-label">DANCERS</p>
+                {anyRemembered && (
+                  <p className="who-signed-in-note">
+                    <span className="who-dot-inline" aria-hidden="true" />
+                    Signed in on this laptop: one tap, no password.
+                  </p>
+                )}
+              </div>
+              <ul className="who-roster-list">
+                {dancers.map((d) => (
+                  <li key={d.profileId}>
+                    <button
+                      type="button"
+                      className={`who-roster-row${d.profileId === activeId ? " is-active" : ""}${askingFor?.profileId === d.profileId ? " is-asking" : ""}${picked === d.profileId ? " is-picked" : ""}`}
+                      onClick={() => pick(d)}
+                    >
+                      <span className="who-roster-avatar" aria-hidden="true">{initialOf(d.displayName)}</span>
+                      <span className="who-roster-meta">
+                        <span className="who-name">{d.displayName}</span>
+                        <span className="who-handle">{displayHandle(d.handle)}</span>
+                      </span>
+                      {d.remembered && <SignedInDot />}
+                      <span className="who-action-arrow" aria-hidden="true">→</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
-        <h1 className="who-title">Who&rsquo;s dancing?</h1>
-        <p className="who-pitch">Dance along to a song. Your webcam and watch score you.</p>
-      </header>
 
-      <ul className="who-grid">
-        {dancers.map((d) => (
-          <li key={d.profileId}>
-            <button
-              type="button"
-              className={`who-tile${d.profileId === activeId ? " is-active" : ""}${askingFor?.profileId === d.profileId ? " is-asking" : ""}${picked === d.profileId ? " is-picked" : ""}`}
-              onClick={() => pick(d)}
-            >
-              {d.remembered && <SignedInDot />}
-              <span className="who-avatar" aria-hidden="true">{initialOf(d.displayName)}</span>
-              <span className="who-name">{d.displayName}</span>
-              <span className="who-handle">{displayHandle(d.handle)}</span>
-            </button>
-          </li>
-        ))}
-        <li>
-          <button type="button" className={`who-tile who-tile-quiet${picked === GUEST_ID ? " is-picked" : ""}`} onClick={startGuest}>
-            {guestRemembered && <SignedInDot />}
-            <span className="who-avatar" aria-hidden="true">G</span>
-            <span className="who-name">Guest</span>
-            <span className="who-handle">No account needed</span>
-          </button>
-        </li>
-        <li>
-          <button
-            type="button"
-            className={`who-tile who-tile-quiet${creating ? " is-asking" : ""}`}
-            onClick={() => {
-              if (isSupabaseConfigured()) {
-                navigate("/signup");
-                return;
-              }
-              setCreating(true);
-              setAskingFor(null);
-            }}
-          >
-            <span className="who-avatar" aria-hidden="true">+</span>
-            <span className="who-name">New dancer</span>
-            <span className="who-handle">{isSupabaseConfigured() ? "Create account" : "Name and go"}</span>
-          </button>
-        </li>
-      </ul>
-
-      {anyRemembered && (
-        <p className="who-signed-in-note">
-          <span className="who-dot-inline" aria-hidden="true" />
-          Signed in on this laptop: one tap, no password.
-        </p>
-      )}
+        <footer className="who-foot-bar">
+          <Link className="auth-link" to="/login">Log in with email</Link>
+          <span className="who-foot-sep" aria-hidden="true">·</span>
+          <Link className="auth-link-muted" to="/signup">Create an account with email</Link>
+        </footer>
+      </div>
 
       {askingFor && (
         <form className="card who-panel" onSubmit={(e) => void submitPassword(e)} noValidate>
@@ -238,19 +275,13 @@ export default function WhoIsDancing(): ReactElement {
               ))}
             </div>
           </fieldset>
-          <p className="profile-setup-helper">Add your age, weight and height later in Me for better calorie estimates. They stay private.</p>
+          <p className="profile-setup-helper">Add your stats later in Profile for better calorie estimates. They stay private.</p>
           <div className="profile-setup-actions">
             <button type="submit" className="btn btn-primary">Start dancing</button>
             <button type="button" className="btn btn-secondary" onClick={() => setCreating(false)}>Cancel</button>
           </div>
         </form>
       )}
-
-      <p className="who-foot">
-        <Link className="auth-link" to="/login">Log in with email</Link>
-        <span aria-hidden="true"> · </span>
-        <Link className="auth-link" to="/signup">Create an account with email</Link>
-      </p>
     </main>
   );
 }

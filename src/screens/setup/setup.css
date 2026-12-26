@@ -743,33 +743,42 @@
   font-weight: 600;
 }
 
-/* "Who's dancing?" (/who), council redesign. Every class below is prefixed who-. */
+/* "Who's dancing?" (/who): sharp Studio Check-In split card (max-w 760px), 2-option horizontal action list. */
 
 .who {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.25rem;
+  align-content: center;
+  min-height: 100vh;
   width: 100%;
-  max-width: 54rem;
+  max-width: 760px;
   margin: 0 auto;
-  padding: clamp(1.25rem, 4vw, 3rem) 0 2.5rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.who-card {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--pulse-radius);
+  border: 1px solid var(--pulse-border);
+  background: var(--pulse-surface);
 }
 
 .who-head {
   display: grid;
-  gap: 0.75rem;
-  padding: clamp(1.5rem, 4vw, 2.25rem);
-  border-radius: var(--pulse-radius);
-  background: #0d0d0f;
+  gap: 0.65rem;
+  padding: 1.5rem 1.75rem;
+  background: #111113;
   color: #f7f6f2;
-  border: 1px solid rgba(255, 255, 255, 0.08);
   text-align: left;
 }
 
 .who-head-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .who-brand {
@@ -779,33 +788,276 @@
   margin: 0;
   color: #f7f6f2;
   font-family: var(--pulse-font-display);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 800;
   letter-spacing: -0.04em;
 }
 
-.who-tag {
-  padding: 0.2rem 0.55rem;
+.who-ready-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.6rem;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: rgba(247, 246, 242, 0.72);
+  letter-spacing: 0.08em;
+  color: rgba(247, 246, 242, 0.88);
+}
+
+.who-ready-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex: none;
 }
 
 .who-title {
-  margin: 0.25rem 0 0;
-  font-size: clamp(2.1rem, 6vw, 3.25rem);
-  line-height: 1.02;
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+  line-height: 1.04;
   letter-spacing: -0.04em;
   color: #ffffff;
 }
 
 .who-pitch {
   margin: 0;
-  color: rgba(247, 246, 242, 0.74);
-  font-size: 1rem;
+  color: rgba(247, 246, 242, 0.72);
+  font-size: 0.9375rem;
+}
+
+.who-body {
+  display: grid;
+  gap: 0;
+}
+
+/* 2-option horizontal studio check-in action list. */
+.who-actions-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.who-actions-list > li + li {
+  border-top: 1px solid var(--pulse-border);
+}
+
+.who-action-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.15rem 1.75rem;
+  border: none;
+  background: var(--pulse-surface);
+  color: var(--pulse-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.who-action-row:hover {
+  background: var(--pulse-bg);
+}
+
+.who-action-row--primary {
+  border-left: 3px solid var(--pulse-accent);
+  padding-left: calc(1.75rem - 3px);
+}
+
+.who-action-row.is-asking {
+  background: var(--pulse-accent-soft);
+}
+
+.who-action-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--pulse-radius-sm);
+  background: var(--pulse-surface-2);
+  border: 1px solid var(--pulse-border);
+  color: var(--pulse-text);
+  font-family: var(--pulse-font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.who-action-badge--accent {
+  background: var(--pulse-accent);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.who-action-copy {
+  display: grid;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.who-action-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pulse-muted);
+}
+
+.who-action-row--primary .who-action-eyebrow {
+  color: var(--pulse-accent-700);
+}
+
+.who-action-title {
+  font-family: var(--pulse-font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.who-action-desc {
+  font-size: 0.85rem;
+  color: var(--pulse-muted);
+}
+
+.who-action-arrow {
+  flex: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--pulse-muted);
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.who-action-row:hover .who-action-arrow,
+.who-roster-row:hover .who-action-arrow {
+  color: var(--pulse-text);
+  transform: translateX(2px);
+}
+
+.who-action-row--primary .who-action-arrow {
+  color: var(--pulse-accent);
+}
+
+/* Compact hairline-divided roster for existing/remembered studio dancers. */
+.who-roster {
+  border-top: 1px solid var(--pulse-border);
+  padding: 1rem 1.75rem 1.15rem;
+  background: var(--pulse-surface);
+}
+
+.who-roster-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.who-roster-label {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pulse-muted);
+}
+
+.who-roster-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 600px) {
+  .who-roster-list {
+    grid-template-columns: 1fr;
+  }
+
+  .who-head,
+  .who-action-row,
+  .who-roster,
+  .who-foot-bar {
+    padding-inline: 1.15rem;
+  }
+
+  .who-action-row--primary {
+    padding-left: calc(1.15rem - 3px);
+  }
+}
+
+.who-roster-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--pulse-border);
+  border-radius: var(--pulse-radius-sm);
+  background: var(--pulse-bg);
+  color: var(--pulse-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.who-roster-row:hover {
+  border-color: var(--pulse-border-strong);
+  background: var(--pulse-surface);
+}
+
+.who-roster-row.is-active,
+.who-roster-row.is-asking {
+  border-color: var(--pulse-accent);
+  background: var(--pulse-accent-soft);
+}
+
+.who-roster-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--pulse-text);
+  color: var(--pulse-ink-inverse);
+  font-family: var(--pulse-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.who-roster-meta {
+  display: grid;
+  gap: 0.05rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.who-foot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.9rem 1.75rem;
+  border-top: 1px solid var(--pulse-border);
+  background: var(--pulse-bg);
+}
+
+.who-foot-sep {
+  color: var(--pulse-border-strong);
 }
 
 .who-grid {
@@ -818,13 +1070,14 @@
 }
 
 .who-tile {
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: start;
   gap: 0.35rem;
   width: 100%;
   height: 100%;
-  padding: 1.35rem 0.85rem 1.1rem;
+  padding: 1.25rem 0.85rem 1rem;
   border: 1px solid var(--pulse-border);
   border-radius: var(--pulse-radius);
   background: var(--pulse-surface);
@@ -847,6 +1100,30 @@
 .who-tile.is-asking {
   border-color: var(--pulse-accent);
   box-shadow: inset 0 0 0 1px var(--pulse-accent);
+}
+
+.who-dot,
+.who-dot-inline {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+  flex: none;
+}
+
+.who-tile .who-dot {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.who-signed-in-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--pulse-muted);
 }
 
 .who-avatar {
@@ -941,39 +1218,6 @@
 
 
 /* Task 25: green "signed in on this laptop" dot (FR-03). */
-.who-tile {
-  position: relative;
-}
-
-.who-dot,
-.who-dot-inline {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--pulse-ok);
-  box-shadow: 0 0 0 2px #ffffff;
-}
-
-.who-dot {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-}
-
-.who-dot-inline {
-  display: inline-block;
-  flex: none;
-}
-
-.who-signed-in-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  margin: 0;
-  color: var(--pulse-muted);
-}
-
 .who-visually-hidden {
   position: absolute;
   width: 1px;

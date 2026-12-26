@@ -1,9 +1,9 @@
 /**
  * Owner: Toufic (UI sprint lane D)
- * Purpose: "This week" card on the Me page: minutes danced vs the weekly movement goal, Mon–Sun day buttons
- *          that open that day's calorie ring and workouts, and chips for finished dances, day streak and calories.
+ * Purpose: "This week" telemetry card: minutes danced vs 150 min goal, interactive Mon–Sun 7-day bar chart
+ *          with baseline ticks on zero-days, expandable day panel, and hairline-divided weekly summary strip.
  * FRs: FR-41, FR-02
- * Privacy: rendered only on /me for the signed-in dancer (never on /u/:id); no body stats or heart rate.
+ * Privacy: rendered only on /me and /me/workouts for the signed-in dancer (never on /u/:id); no body stats or HR.
  */
 
 import { useState, type KeyboardEvent, type ReactElement } from "react";
@@ -12,7 +12,7 @@ import { computeWeeklySummary, resultsOnDay, WEEKLY_MOVEMENT_GOAL_MIN } from "..
 import { TodayRing, WorkoutTile } from "../../health/HealthSummary";
 import { recentWorkouts, todaySummary } from "../../health/healthSummaryLogic";
 import type { SessionResult } from "../../types/pulse";
-import "../../health/health.css"; // reuses the Today ring, workout tiles, .health-muted and .health-tag
+import "../../health/health.css";
 import "./WeeklyGoalCard.css";
 
 const PANEL_ID = "weekly-day-panel";
@@ -72,6 +72,11 @@ export function WeeklyGoalCard({ results, hrMax, now = new Date() }: {
     : `Danced on ${activeDays.length} of 7 days this week: ${activeDays.map((day) => day.name).join(", ")}`;
   const selectedDay = week.days.find((day) => day.dayMs === selected);
 
+  const dayMinutes = week.days.map((day) =>
+    resultsOnDay(results, day.dayMs).reduce((sum, r) => sum + (r.completed ? r.durationSec : 0), 0) / 60,
+  );
+  const maxDayMin = Math.max(20, ...dayMinutes);
+
   function closeOnEscape(event: KeyboardEvent<HTMLDivElement>): void {
     if (event.key !== "Escape" || selected === null) return;
     setSelected(null);
@@ -85,8 +90,10 @@ export function WeeklyGoalCard({ results, hrMax, now = new Date() }: {
         <span className="health-muted">{formatWeekRange(week.weekStartMs)}</span>
       </div>
       <div className="weekly-progress">
-        <p className="weekly-value">{`${week.minutes} min danced`}</p>
-        <p className="health-tag">{`Weekly movement goal · ${WEEKLY_MOVEMENT_GOAL_MIN} min`}</p>
+        <div className="weekly-metric-row">
+          <p className="weekly-value">{`${week.minutes} min danced`}</p>
+          <p className="health-tag">{`Weekly movement goal · ${WEEKLY_MOVEMENT_GOAL_MIN} min`}</p>
+        </div>
         <div className="weekly-bar" aria-hidden="true">
           <span className={`weekly-bar-fill${done ? " is-done" : ""}`} style={{ width: `${week.goalFraction * 100}%` }} />
         </div>
@@ -94,10 +101,12 @@ export function WeeklyGoalCard({ results, hrMax, now = new Date() }: {
       </div>
       <div className="weekly-days-wrap" onKeyDown={closeOnEscape}>
         <div className="weekly-days" role="group" aria-label={daysLabel}>
-          {week.days.map((day) => {
+          {week.days.map((day, idx) => {
             const isSelected = day.dayMs === selected;
             const date = new Date(day.dayMs).toLocaleDateString("en-US", { month: "short", day: "numeric" });
             const label = day.isFuture ? `${day.name}, ${date}` : `${day.name}, ${date} — ${dancesLabel(resultsOnDay(results, day.dayMs).length)}`;
+            const mins = dayMinutes[idx];
+            const barHeightPct = day.active ? Math.max(20, Math.min(100, Math.round((mins / maxDayMin) * 100))) : 0;
             return (
               <button
                 key={day.name}
@@ -110,6 +119,12 @@ export function WeeklyGoalCard({ results, hrMax, now = new Date() }: {
                 disabled={day.isFuture}
                 onClick={() => setSelected(isSelected ? null : day.dayMs)}
               >
+                <span className="weekly-col-track" aria-hidden="true">
+                  <span
+                    className={`weekly-col-bar${day.active ? " is-active" : ""}${day.isToday ? " is-today" : ""}`}
+                    style={day.active ? { height: `${barHeightPct}%` } : undefined}
+                  />
+                </span>
                 <span
                   className={`weekly-day${day.active ? " is-active" : ""}${day.isToday ? " is-today" : ""}${isSelected ? " is-selected" : ""}`}
                   aria-hidden="true"
@@ -124,7 +139,7 @@ export function WeeklyGoalCard({ results, hrMax, now = new Date() }: {
       </div>
       {week.dances === 0 ? (
         <>
-          <p className="health-muted">A fresh week! <Link to="/dances">Pick a dance</Link> to get moving.</p>
+          <p className="health-muted weekly-empty-line">A fresh week! <Link to="/dances">Pick a dance</Link> to get moving.</p>
           {week.streakDays > 0 && <ul className="weekly-chips"><li className="badge">{`${week.streakDays}-day streak`}</li></ul>}
         </>
       ) : (

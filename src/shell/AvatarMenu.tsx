@@ -1,6 +1,6 @@
 /**
  * Owner: Mohamed
- * Purpose: avatar in the app header: shows who's dancing, switches to another remembered dancer in one tap
+ * Purpose: compact profile footer in the desktop sidebar rail (and avatar button on mobile header)
  * FRs: FR-03, FR-02 (names and handles only)
  */
 
@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { accounts } from "../auth/accounts";
 import { store } from "../data/store";
 import { displayHandle, initialOf } from "../screens/setup/switcherHelpers";
+import { GUEST_ID } from "../screens/setup/whoDancingLogic";
 
 const MAX_QUICK_SWITCH = 4;
 
@@ -17,7 +18,6 @@ export function AvatarMenu(): ReactElement | null {
   const [open, setOpen] = useState(false);
   const [profilesOpen, setProfilesOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  // Read through accounts (not store.getActiveProfile) so the header never changes what screens read.
   const activeId = accounts.signedInProfileId();
   const active = store.listProfiles().find((p) => p.id === activeId);
 
@@ -38,6 +38,7 @@ export function AvatarMenu(): ReactElement | null {
   }, [open]);
 
   if (!active) return null;
+  const isGuest = active.id === GUEST_ID;
   const others = accounts.listDancers()
     .filter((d) => d.remembered && d.profileId !== active.id)
     .slice(0, MAX_QUICK_SWITCH);
@@ -60,6 +61,17 @@ export function AvatarMenu(): ReactElement | null {
         onClick={() => setOpen((o) => !o)}
       >
         <span className="avatar-dot" aria-hidden="true">{initialOf(active.displayName)}</span>
+        <span className="avatar-menu-footer-meta">
+          <span className="avatar-menu-footer-name">{active.displayName}</span>
+          <span className="avatar-menu-footer-handle">{displayHandle(active.handle)}</span>
+        </span>
+        {isGuest ? (
+          <span className="avatar-menu-signin-tag">Sign in</span>
+        ) : (
+          <svg className="avatar-menu-footer-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 10l4 4 4-4" />
+          </svg>
+        )}
       </button>
       {open && (
         <div className="avatar-menu-panel" role="menu">
@@ -67,8 +79,12 @@ export function AvatarMenu(): ReactElement | null {
             <strong>{active.displayName}</strong>
             <span>{displayHandle(active.handle)}</span>
           </p>
+          {isGuest && (
+            <button type="button" role="menuitem" className="avatar-menu-item avatar-menu-accent" onClick={() => { accounts.logOut(); goTo("/login"); }}>
+              Sign in with email
+            </button>
+          )}
           <button type="button" role="menuitem" className="avatar-menu-item" onClick={() => goTo("/account")}>Account</button>
-          {/* Label opens /who; the arrow only expands the signed-in profiles below it. */}
           <div className="avatar-menu-split">
             <button type="button" role="menuitem" className="avatar-menu-item" onClick={() => goTo("/who")}>Switch profile</button>
             {others.length > 0 && (

@@ -1,4 +1,4 @@
-/* Owner: Mohamed. Editorial athletic health & telemetry cards (Results Moves/Effort, Me Today ring, Progress page). */
+/* Owner: Mohamed. Editorial athletic health & telemetry cards (Results Moves/Effort, compact 120px Today ring, 2-col Progress log). */
 
 .health-cards {
   display: grid;
@@ -17,9 +17,9 @@
 .health-card {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
   min-width: 0;
-  padding: 1.15rem 1.25rem;
+  padding: 1rem 1.25rem;
   border: 1px solid var(--pulse-border);
   border-radius: var(--pulse-radius-md);
   background: var(--pulse-surface);
@@ -31,7 +31,7 @@
   gap: 0.4rem;
   margin: 0;
   font-family: var(--pulse-font-body);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -50,7 +50,7 @@
 .health-card-value {
   margin: 0;
   font-family: var(--pulse-font-display);
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -64,7 +64,7 @@
 
 .health-card-line {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--pulse-muted);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -72,7 +72,7 @@
 
 .health-zone-bar {
   display: flex;
-  height: 6px;
+  height: 5px;
   margin-top: 0.15rem;
   overflow: hidden;
   border-radius: 999px;
@@ -82,7 +82,7 @@
 .health-zone-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.85rem;
+  gap: 0.25rem 0.8rem;
   margin: 0.15rem 0 0;
   padding: 0;
   list-style: none;
@@ -117,7 +117,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .health-section-head > .health-summary-title {
@@ -126,7 +126,7 @@
 
 .health-section-link {
   color: var(--pulse-text);
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -141,8 +141,8 @@
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
-  margin: 0 0 1rem;
-  font-size: 0.75rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -151,63 +151,34 @@
 
 .health-muted {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 400;
   color: var(--pulse-muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* Hero athlete card: identity + telemetry strip on left, framed matte Today ring on right. */
-.health-profile-head {
-  grid-template-columns: 1fr auto;
-  align-items: stretch;
-  column-gap: 1.5rem;
-  row-gap: 1rem;
-  padding: 1.5rem;
-}
-
-.health-profile-head > .health-today {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  justify-content: center;
-  padding: 1.15rem 1.25rem;
-  border-radius: var(--pulse-radius-md);
-  border: 1px solid var(--pulse-border);
-  background: var(--pulse-bg);
-}
-
-@media (max-width: 600px) {
-  .health-profile-head {
-    grid-template-columns: 1fr;
-    padding: 1.25rem;
-  }
-
-  .health-profile-head > .health-today {
-    grid-column: auto;
-    grid-row: auto;
-    order: 1;
-    max-width: none;
-    width: 100%;
-  }
+.health-empty-row {
+  padding: 0.5rem 0 0.15rem;
 }
 
 .health-recent {
   min-width: 0;
 }
 
+/* Compact 120px Today ring module inside right telemetry rail. */
 .health-today {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  max-width: 14rem;
+  gap: 0.65rem;
+  width: 100%;
   text-align: center;
 }
 
 .health-ring {
   position: relative;
-  width: 124px;
-  height: 124px;
+  width: 120px;
+  height: 120px;
   flex: none;
 }
 
@@ -227,7 +198,7 @@
 
 .health-ring-value {
   font-family: var(--pulse-font-display);
-  font-size: 1.85rem;
+  font-size: 1.75rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -235,7 +206,7 @@
 }
 
 .health-ring-goal {
-  font-size: 0.7rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   color: var(--pulse-muted);
   font-variant-numeric: tabular-nums;
@@ -244,7 +215,7 @@
 .health-today-stats {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.18rem;
 }
 
 .health-today-stat {
@@ -265,45 +236,34 @@
   color: var(--pulse-ok);
 }
 
-/* Progress page (/me/workouts): training telemetry header + weekly cadence + session history log. */
-.progress-page {
+/* Progress (/me/workouts): 2-column asymmetric athletic dashboard (65% main log + 35% telemetry rail). */
+.progress-dashboard {
   display: grid;
-  gap: 1.75rem;
-  max-width: 46rem;
-  margin: 0.5rem auto 2.5rem;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 1rem;
+  align-items: start;
+  width: 100%;
 }
 
 .progress-header {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1.125rem;
+  gap: 0.85rem 1rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--pulse-border);
 }
 
 .progress-header-copy {
   display: grid;
-  gap: 0.25rem;
-}
-
-.progress-back {
-  color: var(--pulse-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-decoration: none;
-  margin-bottom: 0.2rem;
-}
-
-.progress-back:hover {
-  color: var(--pulse-text);
-  text-decoration: underline;
+  gap: 0.2rem;
 }
 
 .progress-eyebrow {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -312,7 +272,7 @@
 
 .progress-header h1.health-summary-title {
   margin: 0;
-  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
   text-transform: none;
   letter-spacing: -0.04em;
   color: var(--pulse-text);
@@ -321,63 +281,182 @@
 
 .progress-header-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
 
-/* 4-column hairline-divided training telemetry strip. */
-.progress-telemetry {
+.progress-header-actions .btn {
+  min-height: 2.35rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.progress-log-card {
+  grid-column: 1;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.progress-log-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--pulse-border);
+}
+
+.progress-log-head .health-summary-title {
+  margin: 0;
+}
+
+/* 5-column structured table header strip. */
+.progress-table-cols {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.3fr) 4.5rem 5.5rem 5rem;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--pulse-border);
+  background: var(--pulse-bg);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pulse-muted);
+}
+
+.progress-table-cols > span:nth-child(n + 3) {
+  text-align: right;
+}
+
+/* Structured Zero-State Table with ghosted sample preview row + direct CTA. */
+.progress-zero-state {
+  display: grid;
+}
+
+.progress-ghost-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.3fr) 4.5rem 5.5rem 5rem;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px dashed var(--pulse-border-strong);
+  opacity: 0.42;
+  user-select: none;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-ghost-session {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.progress-ghost-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--pulse-surface-2);
+  color: var(--pulse-muted);
+  font-weight: 700;
+}
+
+.progress-ghost-title-col {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.progress-ghost-title-col strong {
+  font-family: var(--pulse-font-display);
+  font-size: 0.9rem;
+}
+
+.progress-ghost-title-col span,
+.progress-ghost-meta {
+  font-size: 0.78rem;
+  color: var(--pulse-muted);
+}
+
+.progress-ghost-num {
+  text-align: right;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--pulse-muted);
+}
+
+.progress-zero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 1.25rem;
+  background: var(--pulse-surface);
+}
+
+.progress-zero-cta .btn {
+  white-space: nowrap;
+}
+
+.progress-telemetry-rail {
+  grid-column: 2;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* Compact 2x2 hairline-divided all-time totals grid in right rail. */
+.progress-totals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   margin: 0;
   padding: 0;
   overflow: hidden;
 }
 
-.progress-telemetry > div {
+.progress-totals-grid > div {
   display: grid;
-  gap: 0.25rem;
-  padding: 1.15rem 1.25rem;
+  gap: 0.2rem;
+  padding: 0.95rem 1.15rem;
 }
 
-.progress-telemetry > div + div {
+.progress-totals-grid > div:nth-child(even) {
   border-left: 1px solid var(--pulse-border);
 }
 
-.progress-telemetry dt {
+.progress-totals-grid > div:nth-child(n + 3) {
+  border-top: 1px solid var(--pulse-border);
+}
+
+.progress-totals-grid dt {
   color: var(--pulse-muted);
-  font-size: 0.6875rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
-.progress-telemetry dd {
+.progress-totals-grid dd {
   margin: 0;
   font-family: var(--pulse-font-display);
-  font-size: 1.65rem;
+  font-size: 1.45rem;
   font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 560px) {
-  .progress-telemetry {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .progress-telemetry > div:nth-child(3) {
-    border-left: none;
-  }
-
-  .progress-telemetry > div:nth-child(n + 3) {
-    border-top: 1px solid var(--pulse-border);
-  }
-}
-
-/* All workouts list (/me/workouts): flat hairline-divided rows. */
+/* Populated workout table rows aligned with the 5 column headers. */
 .health-workouts {
   display: flex;
   flex-direction: column;
@@ -392,11 +471,11 @@
 }
 
 .health-workout {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.3fr) 4.5rem 5.5rem 5rem;
+  gap: 0.75rem;
   align-items: center;
-  gap: 0.875rem;
-  padding: 0.9rem 0.5rem;
-  border-radius: var(--pulse-radius-sm);
+  padding: 0.85rem 1.25rem;
   color: inherit;
   text-decoration: none;
   transition: background-color 140ms ease;
@@ -406,12 +485,96 @@
   background: var(--pulse-bg);
 }
 
+.progress-cell-session {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.progress-cell-style {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.progress-style-text {
+  font-size: 0.78rem;
+  color: var(--pulse-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.progress-cell-num,
+.progress-cell-score {
+  text-align: right;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.progress-cell-score {
+  font-family: var(--pulse-font-display);
+  font-weight: 800;
+  color: var(--pulse-text);
+}
+
+@media (max-width: 960px) {
+  .progress-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-log-card,
+  .progress-telemetry-rail {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .progress-table-cols,
+  .progress-ghost-row {
+    display: none;
+  }
+
+  .health-workout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .progress-cell-session {
+    grid-column: 1;
+  }
+
+  .progress-cell-score {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .progress-cell-style {
+    grid-column: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .progress-cell-num {
+    display: inline;
+  }
+}
+
 .health-workout-main {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.2rem;
+  gap: 0.15rem;
   min-width: 0;
 }
 
@@ -419,11 +582,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .health-ended-tag {
-  padding: 0.1rem 0.45rem;
+  padding: 0.08rem 0.4rem;
   border-radius: 4px;
   background: var(--pulse-surface-2);
   font-weight: 600;
@@ -432,27 +595,12 @@
 .health-workout-title {
   max-width: 100%;
   font-family: var(--pulse-font-display);
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.health-workout-stats {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.3rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.health-workout-figures {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
 }
 
 .health-tag {
@@ -462,9 +610,9 @@
 }
 
 .health-chip {
-  padding: 0.15rem 0.5rem;
-  border-radius: 6px;
-  font-size: 0.6875rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 5px;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -477,7 +625,7 @@
 .health-chip.is-max { background: var(--pulse-zone-max); }
 .health-chip.is-none { background: var(--pulse-surface-2); color: var(--pulse-muted); }
 
-/* Recent workout tiles: concentric 12px radius inside 16px card, matte warm surface, crisp tabular data. */
+/* Recent workout tiles: concentric 8px nested radius inside 12px card. */
 .health-tiles {
   display: flex;
   gap: 0.75rem;
@@ -498,11 +646,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.3rem;
+  gap: 0.25rem;
   box-sizing: border-box;
-  width: 172px;
-  height: 168px;
-  padding: 0.875rem;
+  width: 168px;
+  height: 162px;
+  padding: 0.8rem;
   overflow: hidden;
   border: 1px solid var(--pulse-border);
   border-radius: var(--pulse-radius-md);
@@ -523,17 +671,17 @@
   justify-content: space-between;
   align-self: stretch;
   gap: 0.5rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .health-tile .health-workout-title {
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   line-height: 1.25;
 }
 
 .health-tile-points {
   font-family: var(--pulse-font-display);
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--pulse-accent-700);
@@ -542,7 +690,7 @@
 
 .health-tile-stats {
   margin-top: auto;
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--pulse-text);
   font-variant-numeric: tabular-nums;
@@ -554,7 +702,7 @@
 }
 
 .health-tile-dots {
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 700;
   line-height: 1;
 }
