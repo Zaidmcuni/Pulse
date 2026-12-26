@@ -1,21 +1,20 @@
 /* Ali · Dance catalogue layout and control states · FR-09 to FR-12 */
-/* Edited: Mohamed (council redesign: song cards, mode toggle, difficulty chips) */
-/* Edited: Toufic (#157 seated note, #144 workout row) */
+/* Editorial athletic redesign: flat hairline cards, matte cover strip, tabular BPM, 3-bar difficulty meter. */
 
 .catalogue {
   display: grid;
-  gap: 1.25rem;
-  max-width: 60rem;
+  gap: 1.75rem;
+  max-width: 58rem;
   margin: 0 auto;
-  padding-block: clamp(0.75rem, 3vw, 2rem);
+  padding-block: 0.5rem 2.5rem;
 }
 
 .catalogue-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .catalogue-mode {
@@ -27,13 +26,15 @@
 .catalogue-mode-note {
   margin: 0;
   color: var(--pulse-muted);
-  font-size: 0.9rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 .catalogue h1 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 2.75rem);
-  line-height: 1.1;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .catalogue-chips {
@@ -43,13 +44,14 @@
 }
 
 .catalogue-chip {
-  min-height: 2.5rem;
+  min-height: 2.35rem;
   padding: 0 1rem;
   border: 1px solid var(--pulse-border-strong);
-  border-radius: 999px;
+  border-radius: var(--pulse-radius-sm);
   background: var(--pulse-surface);
   color: var(--pulse-text);
   font: inherit;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
@@ -62,18 +64,18 @@
 .catalogue-chip[aria-pressed="true"] {
   border-color: var(--pulse-text);
   background: var(--pulse-text);
-  color: var(--pulse-surface);
+  color: var(--pulse-ink-inverse);
 }
 
 .catalogue :is(button, a):focus-visible {
   outline: 2px solid var(--pulse-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .catalogue-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -90,44 +92,48 @@
   height: 100%;
   overflow: hidden;
   border: 1px solid var(--pulse-border);
-  border-radius: 1.25rem;
+  border-radius: var(--pulse-radius);
   background: var(--pulse-surface);
   color: var(--pulse-text);
   text-decoration: none;
-  box-shadow: var(--pulse-shadow-sm);
-  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+  transition: border-color 140ms ease;
 }
 
 .catalogue-card:hover,
 .catalogue-card:focus-visible {
-  border-color: var(--pulse-accent-200);
-  box-shadow: var(--pulse-shadow-md);
-  transform: translateY(-2px);
+  border-color: rgba(17, 17, 19, 0.28);
 }
 
+/* Matte warm off-white cover strip (no pink tint) with concentric 10px art and tabular BPM pill. */
 .catalogue-cover {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 8rem;
-  padding: 1rem 1.25rem;
-  background: var(--pulse-accent-soft);
-  border-bottom: 1px solid var(--pulse-accent-100);
+  min-height: 7.75rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--pulse-bg);
+  border-bottom: 1px solid var(--pulse-border);
 }
 
 .catalogue-cover-bpm {
-  color: var(--pulse-accent-700);
-  font-size: 0.8125rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--pulse-border);
+  background: var(--pulse-surface);
+  color: var(--pulse-text);
+  font-family: var(--pulse-font-display);
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
 }
 
 .catalogue-card-body {
   display: grid;
   gap: 1rem;
-  padding: 1.1rem 1.25rem 1.25rem;
+  padding: 1.25rem;
 }
 
 .catalogue-card-text {
@@ -138,29 +144,32 @@
 .catalogue-card h2 {
   margin: 0;
   font-size: 1.3rem;
+  letter-spacing: -0.03em;
 }
 
 .catalogue-genre {
   color: var(--pulse-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .catalogue-card .catalogue-card-artist {
   color: var(--pulse-text);
+  font-size: 0.9375rem;
   font-weight: 500;
 }
 
-/* #144: intensity pill, plus the seated pill when seated. */
 .catalogue-workout {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.6rem;
+  gap: 0.4rem 0.5rem;
 }
 
 .catalogue-seated {
-  border-color: var(--pulse-accent-200);
-  background: var(--pulse-accent-soft);
-  color: var(--pulse-accent-700);
+  border-color: var(--pulse-border-strong);
+  background: var(--pulse-surface-2);
+  color: var(--pulse-text);
 }
 
 .catalogue-card-footer {
@@ -168,29 +177,32 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 0.75rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--pulse-border);
 }
 
+/* Precision 3-bar difficulty meter in obsidian ink (accent stays strictly on the Play CTA). */
 .catalogue-dots {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .catalogue-dots > span:not(.catalogue-dots-label) {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
+  width: 0.85rem;
+  height: 0.25rem;
+  border-radius: 2px;
   background: var(--pulse-border-strong);
 }
 
 .catalogue-dots > span.is-on {
-  background: var(--pulse-accent);
+  background: var(--pulse-text);
 }
 
 .catalogue-dots-label {
-  margin-inline-start: 0.35rem;
+  margin-inline-start: 0.4rem;
   color: var(--pulse-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -198,12 +210,14 @@
   margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
-  padding: 0 1.1rem;
-  border-radius: 999px;
+  min-height: 2.35rem;
+  padding: 0 1.15rem;
+  border-radius: var(--pulse-radius-sm);
   background: var(--pulse-accent);
   color: #ffffff;
+  font-size: 0.875rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   transition: background-color 140ms ease;
 }
 

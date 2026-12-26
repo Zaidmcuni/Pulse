@@ -12,7 +12,8 @@
 }
 
 .ranking-rank.is-podium {
-  border-radius: 50%;
+  border-radius: 6px;
+  border: 1px solid var(--pulse-accent-200);
   background: var(--pulse-accent-soft);
   color: var(--pulse-accent-700);
 }

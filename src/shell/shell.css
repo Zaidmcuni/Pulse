@@ -1,43 +1,118 @@
-/* Owner: Mohamed. App shell (council redesign): header tabs, avatar switcher, Crew tabs, Me settings. */
+/* Owner: Mohamed. Editorial athletic app shell: slim left rail (web) + clean 4-tab bottom bar (mobile). */
+
+.nav-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .app-tabs {
   display: flex;
+  flex-direction: column;
   gap: 0.25rem;
-  margin-inline-start: 2rem;
 }
 
 .app-tab {
-  display: inline-flex;
+  position: relative;
+  display: flex;
   align-items: center;
+  gap: 0.75rem;
   min-height: 2.75rem;
-  padding: 0 0.9rem;
-  border-radius: 999px;
+  padding: 0 0.875rem;
+  border-radius: var(--pulse-radius-sm);
   color: var(--pulse-muted);
+  font-size: 0.9375rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition: color 140ms ease, background-color 140ms ease;
 }
 
 .app-tab:hover {
   color: var(--pulse-text);
-  background: var(--pulse-surface-2);
+  background: var(--pulse-bg);
 }
 
 .app-tab.active {
-  color: var(--pulse-accent-700);
-  background: var(--pulse-accent-soft);
+  color: var(--pulse-text);
+  background: var(--pulse-bg);
+  font-weight: 700;
 }
 
-/* Top tabs on wide screens, bottom bar on narrow ones. */
-@media (max-width: 720px) {
-  .app-tabs {
+.app-tab.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--pulse-accent);
+}
+
+.app-tab.active .nav-icon {
+  color: var(--pulse-accent);
+}
+
+/* Desktop (>= 768px): slim architectural left rail, zero horizontal header clutter. */
+@media (min-width: 768px) {
+  .app-shell:not(.is-immersive) {
+    padding-left: var(--pulse-rail-width);
+  }
+
+  .app-shell:not(.is-immersive) > .app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--pulse-rail-width);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.75rem;
+    padding: 1.5rem 1rem 1.25rem;
+    border-bottom: none;
+    border-right: 1px solid var(--pulse-border);
+    background: var(--pulse-surface);
+  }
+
+  .app-shell:not(.is-immersive) .app-brand {
+    padding-inline: 0.75rem;
+    font-size: 1.35rem;
+  }
+
+  .app-shell:not(.is-immersive) .avatar-menu {
+    margin-inline-start: 0;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--pulse-border);
+  }
+
+  .app-shell:not(.is-immersive) .avatar-menu-panel {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+    left: 0;
+    right: auto;
+    transform-origin: bottom left;
+  }
+
+  .app-shell > .bottom-nav {
     display: none;
   }
 }
 
-@media (min-width: 721px) {
-  .app-shell > .bottom-nav {
+/* Mobile (< 768px): compact flat top bar + 4-item bottom tab bar. */
+@media (max-width: 767px) {
+  .app-tabs {
     display: none;
+  }
+
+  .app-main {
+    padding: 1rem 1rem 2rem;
   }
 }
 
@@ -50,8 +125,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -59,6 +134,7 @@
   cursor: pointer;
 }
 
+/* Editorial matte obsidian avatar: stops accent color from bleeding across every screen. */
 .avatar-dot {
   display: inline-flex;
   align-items: center;
@@ -67,21 +143,23 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background: var(--pulse-accent);
-  color: #ffffff;
+  background: var(--pulse-text);
+  color: var(--pulse-ink-inverse);
+  font-family: var(--pulse-font-display);
   font-weight: 700;
+  font-size: 0.9rem;
   transition: box-shadow 140ms ease;
 }
 
 .avatar-menu-button:hover .avatar-dot,
 .avatar-menu-button[aria-expanded="true"] .avatar-dot {
-  box-shadow: 0 0 0 3px var(--pulse-accent-100);
+  box-shadow: 0 0 0 3px var(--pulse-border-strong);
 }
 
 .avatar-dot-sm {
   width: 1.75rem;
   height: 1.75rem;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .avatar-menu-panel {
@@ -92,10 +170,10 @@
   display: grid;
   min-width: 15rem;
   padding: 0.5rem;
-  border: 1px solid var(--pulse-border);
+  border: 1px solid var(--pulse-border-strong);
   border-radius: var(--pulse-radius);
   background: var(--pulse-surface);
-  box-shadow: var(--pulse-shadow-lg);
+  box-shadow: var(--pulse-shadow-md);
   transform-origin: top right;
   transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
 }
@@ -109,6 +187,7 @@
 
 .avatar-menu-who {
   display: grid;
+  gap: 0.1rem;
   margin: 0 0 0.35rem;
   padding: 0.5rem 0.65rem 0.75rem;
   border-bottom: 1px solid var(--pulse-border);
@@ -116,26 +195,27 @@
 
 .avatar-menu-who span {
   color: var(--pulse-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .avatar-menu-item {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   padding: 0 0.65rem;
   border: none;
   border-radius: var(--pulse-radius-sm);
   background: transparent;
   color: var(--pulse-text);
+  font-size: 0.9rem;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
 }
 
 .avatar-menu-item:hover {
-  background: var(--pulse-surface-2);
+  background: var(--pulse-bg);
 }
 
 .avatar-menu-divider {
@@ -149,7 +229,6 @@
   color: var(--pulse-muted);
 }
 
-/* "Switch profile" label + arrow that expands the signed-in profiles. */
 .avatar-menu-split {
   display: flex;
 }
@@ -160,16 +239,16 @@
 
 .avatar-menu-arrow {
   justify-content: center;
-  min-width: 2.75rem;
+  min-width: 2.5rem;
   color: var(--pulse-muted);
 }
 
 .avatar-menu-chevron {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.15rem;
+  height: 1.15rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.5;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: transform 150ms var(--ease-out);
@@ -186,15 +265,16 @@
   border-left: 1px solid var(--pulse-border);
 }
 
-/* Crew: Feed | Groups segmented control above the page. */
+/* Crew: Feed | Groups flat editorial segmented control. */
 .crew-tabs {
   display: flex;
   gap: 0.25rem;
   width: fit-content;
   max-width: 46rem;
-  margin: clamp(1rem, 4vw, 2rem) auto 0;
+  margin: 0.5rem auto 0;
   padding: 0.25rem;
-  border-radius: 0.875rem;
+  border: 1px solid var(--pulse-border);
+  border-radius: var(--pulse-radius-md);
   background: var(--pulse-surface-2);
 }
 
@@ -209,27 +289,33 @@
 .crew-tab {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 2.35rem;
   padding: 0 1.25rem;
-  border-radius: 0.625rem;
+  border-radius: 9px;
   color: var(--pulse-muted);
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.crew-tab:hover {
+  color: var(--pulse-text);
 }
 
 .crew-tab.active {
-  color: var(--pulse-accent-700);
+  color: var(--pulse-text);
   background: var(--pulse-surface);
-  box-shadow: var(--pulse-shadow-sm);
+  border: 1px solid var(--pulse-border);
+  font-weight: 700;
 }
 
 .crew .social-page {
   width: 100%;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
-/* Phones (360-430 px): Feed | Groups fills one line, the avatar menu stays on screen, targets stay >= 44 px. */
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .crew-tabs {
     width: 100%;
     max-width: none;
@@ -255,17 +341,21 @@
   }
 }
 
-/* Me: settings after the profile. */
+/* Me: flat hairline settings list with generous top breathing room. */
 .me-settings {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.875rem;
   max-width: 46rem;
-  margin: 0 auto clamp(1rem, 4vw, 2.5rem);
+  margin: 2rem auto 2.5rem;
 }
 
 .me-settings h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pulse-muted);
 }
 
 .me-settings-list {
@@ -276,7 +366,6 @@
   border: 1px solid var(--pulse-border);
   border-radius: var(--pulse-radius);
   background: var(--pulse-surface);
-  box-shadow: var(--pulse-shadow-sm);
 }
 
 .me-settings-list li {
@@ -293,6 +382,6 @@
 
 .me-settings-list li > span {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.2rem;
   min-width: 0;
 }

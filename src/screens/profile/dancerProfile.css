@@ -1,13 +1,13 @@
 /* Owner: Mohamed. Public dancer profile (/u/:playerId), FR-41. */
+/* Editorial athletic redesign: matte obsidian monogram avatar, clean hairline list. */
 
 .dancer-head {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.875rem;
   flex-wrap: wrap;
 }
 
-/* Same look as .profile-current-initial on /profile/setup. */
 .dancer-initial {
   flex: none;
   width: 48px;
@@ -16,15 +16,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--pulse-accent);
-  color: #ffffff;
+  background: var(--pulse-text);
+  color: var(--pulse-ink-inverse);
+  font-family: var(--pulse-font-display);
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .dancer-who {
   display: flex;
   flex-direction: column;
+  gap: 0.1rem;
   flex: 1;
   min-width: 0;
 }
@@ -32,12 +34,13 @@
 .dancer-name {
   margin: 0;
   font-size: 1.75rem;
+  letter-spacing: -0.03em;
 }
 
 .dancer-groups {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -48,6 +51,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
+  padding: 0.65rem 0;
+}
+
+.dancer-groups li + li {
+  border-top: 1px solid var(--pulse-border);
 }
 
 .dancer-groups a {
@@ -55,7 +63,6 @@
   text-underline-offset: 3px;
 }
 
-/* Author link on feed posts (SocialPosts.tsx): no underline until hover. */
 .social-author-link {
   display: block;
   text-decoration: none;

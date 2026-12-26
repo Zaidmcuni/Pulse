@@ -1,6 +1,6 @@
 /**
  * Owner: Mohamed (Step 0)
- * Purpose: App shell, routes for every PULSE screen, and navigation (Dance, Feed, Me + avatar switcher)
+ * Purpose: App shell, routes for every PULSE screen, and editorial navigation (slim left rail on web, 4-tab bottom bar on mobile)
  */
 
 import type { ReactElement } from "react";
@@ -30,25 +30,74 @@ import { CrewTabs } from "./shell/CrewTabs";
 import { MeSettings } from "./shell/MeSettings";
 import "./shell/shell.css";
 
+function FeedIcon(): ReactElement {
+  return (
+    <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 6h16M4 12h11M4 18h14" />
+    </svg>
+  );
+}
+
+function RecordIcon(): ReactElement {
+  return (
+    <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function ProgressIcon(): ReactElement {
+  return (
+    <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 18V12M10 18V7M16 18V10M22 18V4" />
+    </svg>
+  );
+}
+
+function ProfileIcon(): ReactElement {
+  return (
+    <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" />
+    </svg>
+  );
+}
+
 export default function App(): ReactElement {
   const { pathname } = useLocation();
   const isDanceSessionRoute = /^\/dance\/[^/]+\/(ready|play)$/.test(pathname);
   const isAuthRoute = pathname === "/login" || pathname === "/signup" || pathname === "/who";
   const hideNav = isDanceSessionRoute || isAuthRoute;
-  const inCrew = pathname === "/feed" || pathname.startsWith("/groups");
-  const inMe = pathname === "/me" || pathname.startsWith("/me/") || pathname === "/badges" || pathname === "/watch" || pathname === "/account" || pathname.startsWith("/profile");
+  const inFeed = pathname === "/feed" || pathname.startsWith("/groups");
+  const inProgress = pathname === "/me/workouts" || pathname === "/badges";
+  const inProfile = pathname === "/me" || pathname === "/watch" || pathname === "/account" || pathname.startsWith("/profile");
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${hideNav ? " is-immersive" : ""}`}>
       {!hideNav && (
         <header className="app-header">
           <NavLink to="/dances" className="app-brand">
+            <span className="app-brand-dot" aria-hidden="true" />
             PULSE
           </NavLink>
           <nav className="app-tabs" aria-label="Main navigation">
-            <NavLink to="/me" className={`app-tab${inMe ? " active" : ""}`}>Me</NavLink>
-            <NavLink to="/feed" className={`app-tab${inCrew ? " active" : ""}`}>Feed</NavLink>
-            <NavLink to="/dances" className="app-tab">Dance</NavLink>
+            <NavLink to="/feed" className={`app-tab${inFeed ? " active" : ""}`}>
+              <FeedIcon />
+              <span>Feed</span>
+            </NavLink>
+            <NavLink to="/dances" className="app-tab">
+              <RecordIcon />
+              <span>Dance</span>
+            </NavLink>
+            <NavLink to="/me/workouts" className={`app-tab${inProgress ? " active" : ""}`}>
+              <ProgressIcon />
+              <span>Progress</span>
+            </NavLink>
+            <NavLink to="/me" className={`app-tab${inProfile ? " active" : ""}`} end>
+              <ProfileIcon />
+              <span>Profile</span>
+            </NavLink>
           </nav>
           <AvatarMenu />
         </header>
@@ -83,9 +132,22 @@ export default function App(): ReactElement {
 
       {!hideNav && (
         <nav className="bottom-nav" aria-label="Main navigation (bottom)">
-          <NavLink to="/me" className={`bottom-nav-link${inMe ? " active" : ""}`}>Me</NavLink>
-          <NavLink to="/feed" className={`bottom-nav-link${inCrew ? " active" : ""}`}>Feed</NavLink>
-          <NavLink to="/dances" className="bottom-nav-link">Dance</NavLink>
+          <NavLink to="/feed" className={`bottom-nav-link${inFeed ? " active" : ""}`}>
+            <FeedIcon />
+            <span>Feed</span>
+          </NavLink>
+          <NavLink to="/dances" className="bottom-nav-link">
+            <RecordIcon />
+            <span>Dance</span>
+          </NavLink>
+          <NavLink to="/me/workouts" className={`bottom-nav-link${inProgress ? " active" : ""}`}>
+            <ProgressIcon />
+            <span>Progress</span>
+          </NavLink>
+          <NavLink to="/me" className={`bottom-nav-link${inProfile ? " active" : ""}`} end>
+            <ProfileIcon />
+            <span>Profile</span>
+          </NavLink>
         </nav>
       )}
     </div>

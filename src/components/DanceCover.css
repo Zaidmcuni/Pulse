@@ -1,4 +1,4 @@
-/* Shared square song cover thumbnail and fallback tile styles. */
+/* Shared square song cover thumbnail and matte editorial fallback tile. */
 
 .dance-cover {
   aspect-ratio: 1 / 1;
@@ -6,33 +6,34 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--pulse-accent-500, #f0502f), var(--pulse-accent-700, #b8321a));
-  border: 1px solid var(--pulse-border, #e7e4df);
-  color: #ffffff;
+  background: #18181b;
+  border: 1px solid var(--pulse-border);
+  color: #f7f6f2;
+  font-family: var(--pulse-font-display);
   font-weight: 700;
   line-height: 1;
   user-select: none;
 }
 
 .dance-cover--sm {
-  width: 40px;
-  height: 40px;
-  border-radius: 0.5rem;
-  font-size: 1.1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 1.05rem;
 }
 
 .dance-cover--md {
-  width: 64px;
-  height: 64px;
-  border-radius: 0.625rem;
-  font-size: 1.5rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  font-size: 1.4rem;
 }
 
 .dance-cover--lg {
-  width: 96px;
-  height: 96px;
-  border-radius: 0.75rem;
-  font-size: 2rem;
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  font-size: 1.85rem;
 }
 
 .dance-cover img {
