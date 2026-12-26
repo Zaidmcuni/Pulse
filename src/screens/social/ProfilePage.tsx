@@ -18,7 +18,7 @@ import { useStoreRevision } from "../../data/useStoreRevision";
 import { HealthToday, RecentWorkouts } from "../../health/HealthSummary";
 import { isSupabaseConfigured } from "../../lib/supabase";
 import { maxHeartRate } from "../../scoring/effort";
-import { displayHandle } from "../setup/switcherHelpers";
+import { displayHandle, initialOf, modeLabel } from "../setup/switcherHelpers";
 import { badgeNames } from "./badgeNames";
 import { SocialPosts } from "./SocialPosts";
 import { WeeklyGoalCard } from "./WeeklyGoalCard";
@@ -49,7 +49,7 @@ export default function ProfilePage(): ReactElement {
   }
 
   const resetAction = isSupabaseConfigured() ? null : (
-    <div className="card social-panel">
+    <div className="card social-panel profile-reset-card">
       <p className="social-meta">Resetting restores the current demo data and clears local activity. Your registered account and profile are kept.</p>
       <button className="btn btn-secondary" type="button" onClick={resetDemo} disabled={resetStatus === "pending"}>
         {resetStatus === "pending" ? "Resetting…" : "Reset demo data"}
@@ -72,36 +72,48 @@ export default function ProfilePage(): ReactElement {
     );
   }
 
-  const completed = store.listResults(profile.id).filter((result) => result.completed);
+  const results = store.listResults(profile.id);
+  const completed = results.filter((result) => result.completed);
   const points = completed.reduce((total, result) => total + result.totalPoints, 0);
   const badges = store.listBadges(profile.id);
   return (
     <section className="social-page" aria-labelledby="profile-title">
       <header className="card social-panel health-profile-head">
         <HealthToday />
-        <div>
-          <h1 id="profile-title">{profile.displayName}</h1>
-          <p className="social-meta">{displayHandle(profile.handle)}</p>
+        <div className="profile-hero-identity">
+          <span className="profile-hero-avatar" aria-hidden="true">{initialOf(profile.displayName)}</span>
+          <div className="profile-hero-text">
+            <p className="page-eyebrow">ATHLETE PROFILE</p>
+            <h1 id="profile-title">{profile.displayName}</h1>
+            <div className="profile-hero-sub">
+              <p className="social-meta">{displayHandle(profile.handle)}</p>
+              <span className="badge">{modeLabel(profile.mode)}</span>
+            </div>
+          </div>
         </div>
         <dl className="social-stats">
           <div><dt>Total points</dt><dd>{points.toLocaleString()}</dd></div>
           <div><dt>Completed dances</dt><dd>{completed.length}</dd></div>
         </dl>
       </header>
-      {/* Main call to action of a health app: start dancing, right under today's progress. */}
+
       <Link to="/dances" className="profile-start-workout">
-        {/* Same decorative heartbeat as the feed cards, in white. */}
         <svg className="profile-start-pulse" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d="M0 20H60L66 8L72 32L78 2L86 38L92 20H120L128 14L136 20H200" />
         </svg>
-        <span>
+        <span className="profile-start-copy">
+          <span className="profile-start-eyebrow">READY TO MOVE</span>
           <strong>Start Workout</strong>
           <span>Pick a dance and get moving</span>
         </span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" /></svg>
+        <span className="profile-start-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" /></svg>
+        </span>
       </Link>
-      <WeeklyGoalCard results={store.listResults(profile.id)} hrMax={maxHeartRate(profile)} />
+
+      <WeeklyGoalCard results={results} hrMax={maxHeartRate(profile)} />
       <RecentWorkouts />
+
       <section className="card social-panel" aria-labelledby="profile-badges-title">
         <div className="badges-card-head">
           <h2 id="profile-badges-title"><Link to="/badges">Badges</Link></h2>
@@ -110,13 +122,14 @@ export default function ProfilePage(): ReactElement {
         {badges.length > 0 ? (
           <ul className="badges-mini-list">
             {badges.map(({ badgeId }) => (
-              <li key={badgeId}><BadgeIcon id={badgeId} earned size={40} />{badgeNames[badgeId]}</li>
+              <li key={badgeId} className="badges-mini-pill"><BadgeIcon id={badgeId} earned size={36} />{badgeNames[badgeId]}</li>
             ))}
           </ul>
         ) : <p className="social-meta">No badges earned yet.</p>}
       </section>
-      <section className="social-panel" aria-labelledby="profile-posts-title">
-        <h2 id="profile-posts-title">Your posts</h2>
+
+      <section className="social-panel profile-posts-section" aria-labelledby="profile-posts-title">
+        <h2 id="profile-posts-title" className="profile-section-eyebrow">Your posts</h2>
         <SocialPosts key={resetVersion} viewerId={profile.id} authorId={profile.id} emptyMessage="You haven’t shared a dance yet." />
       </section>
       {resetAction}

@@ -386,7 +386,219 @@
   gap: 0.75rem;
 }
 
-/* Log in and sign up (FR-01, FR-03). Every class below is prefixed auth-. */
+/* Log in and sign up (FR-01, FR-03). Editorial split-stage layout + crisp quick-pick roster. */
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.auth-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+  width: 100%;
+  max-width: 62rem;
+}
+
+@media (max-width: 860px) {
+  .auth-split {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+  }
+}
+
+.auth-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: var(--pulse-radius);
+  background: #0d0d0f;
+  color: #f7f6f2;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.auth-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--pulse-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #f7f6f2;
+}
+
+.auth-wordmark--dark {
+  color: var(--pulse-text);
+  margin-bottom: 0.75rem;
+}
+
+.auth-stage-tag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(247, 246, 242, 0.72);
+}
+
+.auth-stage-copy {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.auth-stage-headline {
+  margin: 0;
+  font-family: var(--pulse-font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+.auth-stage-lead {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(247, 246, 242, 0.72);
+}
+
+.auth-stage-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.auth-stage-specs > div {
+  display: grid;
+  gap: 0.25rem;
+  padding-right: 0.75rem;
+}
+
+.auth-stage-specs > div + div {
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.auth-stage-specs dt {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: rgba(247, 246, 242, 0.52);
+}
+
+.auth-stage-specs dd {
+  margin: 0;
+  font-family: var(--pulse-font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .auth-stage {
+    gap: 1.5rem;
+  }
+
+  .auth-stage-specs {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .auth-stage-specs > div + div {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+.auth-panel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.auth-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.auth-form-head {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.auth-eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pulse-accent-700);
+}
+
+.auth-fields {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.auth-submit-row {
+  display: grid;
+  margin-top: 0.25rem;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  min-height: 3rem;
+  font-size: 0.95rem;
+}
+
+.auth-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pulse-border);
+}
+
+.auth-demo-note {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--pulse-radius-sm);
+  background: var(--pulse-bg);
+  border: 1px solid var(--pulse-border);
+  color: var(--pulse-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
 
 .auth-page {
   width: 100%;
@@ -396,20 +608,44 @@
   gap: 1.25rem;
 }
 
+.auth-signup-top {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.auth-signup-foot {
+  margin: 0;
+  text-align: center;
+}
+
 .auth-subtitle {
-  margin: -0.5rem 0 0;
+  margin: 0;
   color: var(--pulse-muted);
+  font-size: 0.95rem;
 }
 
 .auth-link {
-  color: var(--pulse-accent-700);
-  font-weight: 600;
+  color: var(--pulse-text);
+  font-size: 0.875rem;
+  font-weight: 700;
   text-decoration: none;
   text-underline-offset: 3px;
 }
 
 .auth-link:hover {
+  color: var(--pulse-accent-700);
   text-decoration: underline;
+}
+
+.auth-link-muted {
+  color: var(--pulse-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link-muted:hover {
+  color: var(--pulse-text);
 }
 
 .auth-account-section {
@@ -417,32 +653,94 @@
 }
 
 .auth-accounts {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.auth-accounts-head {
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .auth-accounts-title {
   margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--pulse-muted);
 }
 
-.auth-accounts-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.auth-accounts-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pulse-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.auth-account {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.1rem;
-  padding: 0.5rem 0.85rem;
+.auth-accounts-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--pulse-border);
+}
+
+.auth-account-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.7rem 0.35rem;
+  border: none;
+  border-bottom: 1px solid var(--pulse-border);
+  background: transparent;
+  color: var(--pulse-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.auth-account-row:last-child {
+  border-bottom: none;
+}
+
+.auth-account-row:hover {
+  background: var(--pulse-bg);
+}
+
+.auth-account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--pulse-text);
+  color: var(--pulse-ink-inverse);
+  font-family: var(--pulse-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.auth-account-meta {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.auth-account-meta strong {
   font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.auth-account-arrow {
+  color: var(--pulse-muted);
+  font-weight: 600;
 }
 
 /* "Who's dancing?" (/who), council redesign. Every class below is prefixed who-. */

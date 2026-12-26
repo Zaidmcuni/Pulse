@@ -62,7 +62,6 @@ export default function SignupScreen(): ReactElement {
 
   if (accounts.isSignedIn()) return <Navigate to="/me" replace />;
 
-  // Errors appear after the first submit, then update live.
   const errors = submitted ? validateAccount(email, password, confirm) : {};
   if (!errors.email && emailTaken) errors.email = "An account already uses this email";
 
@@ -97,7 +96,14 @@ export default function SignupScreen(): ReactElement {
 
   const accountSection = (
     <>
-      <h1 className="profile-setup-title">Create your account</h1>
+      <div className="auth-signup-top">
+        <span className="auth-wordmark auth-wordmark--dark">
+          <span className="app-brand-dot" aria-hidden="true" />
+          PULSE
+        </span>
+        <p className="auth-eyebrow">NEW DANCER PROFILE</p>
+        <h1 className="profile-setup-title">Create your account</h1>
+      </div>
       {authError && <p className="profile-setup-error" role="alert">{authError}</p>}
       <fieldset className="profile-setup-fieldset auth-account-section">
         <legend className="profile-setup-label">Account</legend>
@@ -127,7 +133,9 @@ export default function SignupScreen(): ReactElement {
           validateBefore={validateBefore}
           onSubmit={(values) => void handleSubmit(values)}
         />
-        <Link className="auth-link" to="/login">Already have an account? Log in</Link>
+        <p className="auth-signup-foot">
+          <Link className="auth-link" to="/login">Already have an account? Log in</Link>
+        </p>
       </div>
     </main>
   );

@@ -47,10 +47,10 @@ function PostTime({ iso, now }: { iso: string; now: Date }): ReactElement {
     else relative = `${Math.floor(elapsedMinutes / 60)} h ago`;
   }
 
-  return <time className="social-meta" dateTime={posted.toISOString()} title={absolute}>{relative}</time>;
+  return <time className="social-meta social-post-time" dateTime={posted.toISOString()} title={absolute}>{relative}</time>;
 }
 
-/** Decorative heartbeat line behind the stats; the same on every card. */
+/** Retained hidden in editorial CSS for test compatibility; visual styling uses hairline telemetry strips. */
 function PulseLine(): ReactElement {
   return (
     <svg className="social-post-pulse" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -80,7 +80,7 @@ function PostedHighlight({ result, dance }: { result: SessionResult; dance?: Dan
     : (savedHighlight?.samples ?? []);
 
   return (
-    <details onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <details className="social-clip-box" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>Watch highlight</summary>
       {open && (
         <ClipReplay
@@ -100,9 +100,8 @@ function PostedHighlight({ result, dance }: { result: SessionResult; dance?: Dan
 }
 
 /**
- * One post card: header, tinted result block and whatever the caller adds below (highlight, footer).
- * Shared by the feed and the Share dialog's preview so both look the same.
- * sharedResult is the completed result of the post's author, or undefined when it can't be shown.
+ * One athlete-first activity post card: header, track headline + style tag, hairline telemetry strip,
+ * optional practice clip preview, and minimal kudos + action footer.
  */
 export function PostCard({ post, author, sharedResult, now, TitleTag, linkAuthor = true, isJustPosted = false, cardRef, children }: {
   post: FeedPost;
@@ -117,15 +116,12 @@ export function PostCard({ post, author, sharedResult, now, TitleTag, linkAuthor
 }): ReactElement {
   const dance = sharedResult && store.getDance(sharedResult.danceId);
   const artist = dance && danceArtist(dance);
-  // Same zones as the Effort card on Results, but posts also count simulated
-  // heart rate (workoutIntensity only reads "ble" samples, so relabel them here).
   const intensity = sharedResult && author
     ? workoutIntensity(
       sharedResult.samples.map((s) => (s.hrSource === "simulated" ? { ...s, hrSource: "ble" as const } : s)),
       maxHeartRate(author),
     )
     : null;
-  // #140: only when the dancer opted in and a watch measured the run (never "0 bpm").
   const avgBpm = sharedResult && post.showHeartRate === true ? computeAvgBpm(sharedResult) : null;
   const who = author && (
     <>
@@ -163,10 +159,13 @@ export function PostCard({ post, author, sharedResult, now, TitleTag, linkAuthor
             coverUrl={dance?.coverUrl}
             size="sm"
           />
-          <TitleTag className="social-post-title">
-            {dance ? dance.title : "Dance session"}
-            {artist && <span className="social-meta social-post-artist"> — {artist}</span>}
-          </TitleTag>
+          <div className="social-post-dance-copy">
+            <TitleTag className="social-post-title">
+              {dance ? dance.title : "Dance session"}
+              {artist && <span className="social-meta social-post-artist"> — {artist}</span>}
+            </TitleTag>
+            {dance?.genre && <span className="social-post-genre">{dance.genre}</span>}
+          </div>
         </div>
         {sharedResult && (
           <ul className="social-post-metrics">
@@ -208,7 +207,6 @@ export function SocialPosts({ viewerId, authorId, groupId, emptyMessage }: {
   const visible = authorId === undefined ? posts : posts.filter((post) => post.authorId === authorId);
   const PostTitle = authorId === undefined && groupId === undefined ? "h2" : "h3";
   const authors = new Map(store.listProfiles().map((profile) => [profile.id, profile]));
-  // Results sends the id of the post just shared, so it can land with a highlight and come into view.
   const justPosted = (useLocation().state as { justPosted?: string } | null)?.justPosted;
   const justPostedRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -264,7 +262,6 @@ export function SocialPosts({ viewerId, authorId, groupId, emptyMessage }: {
                   Kudos {post.kudosBy.length}
                 </button>
               )}
-              {/* #145: from a friend's post straight to that song's page (not on your own posts). */}
               {dance && post.authorId !== viewerId && (
                 <Link className="btn btn-secondary social-post-try" to={`/dances/${encodeURIComponent(dance.id)}`}>Try this dance</Link>
               )}

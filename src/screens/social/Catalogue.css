@@ -1,5 +1,5 @@
 /* Ali · Dance catalogue layout and control states · FR-09 to FR-12 */
-/* Editorial athletic redesign: flat hairline cards, matte cover strip, tabular BPM, 3-bar difficulty meter. */
+/* Editorial athletic redesign: studio tracklist masthead, featured dark-stage lead track, asymmetric editorial grid. */
 
 .catalogue {
   display: grid;
@@ -17,9 +17,23 @@
   gap: 1.25rem;
 }
 
+.catalogue-head-copy {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.catalogue-eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pulse-accent-700);
+}
+
 .catalogue-mode {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.45rem;
   max-width: 24rem;
 }
 
@@ -32,26 +46,43 @@
 
 .catalogue h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.catalogue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--pulse-border);
+}
+
+.catalogue-count {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--pulse-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .catalogue-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .catalogue-chip {
-  min-height: 2.35rem;
-  padding: 0 1rem;
+  min-height: 2.3rem;
+  padding: 0 0.95rem;
   border: 1px solid var(--pulse-border-strong);
   border-radius: var(--pulse-radius-sm);
   background: var(--pulse-surface);
   color: var(--pulse-text);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
@@ -81,6 +112,10 @@
   list-style: none;
 }
 
+.catalogue-item-featured {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 640px) {
   .catalogue-grid {
     grid-template-columns: 1fr;
@@ -104,7 +139,54 @@
   border-color: rgba(17, 17, 19, 0.28);
 }
 
-/* Matte warm off-white cover strip (no pink tint) with concentric 10px art and tabular BPM pill. */
+/* Featured lead track: breaks the uniform grid with a matte obsidian showcase panel + spacious right column. */
+.catalogue-card--featured {
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+}
+
+@media (max-width: 680px) {
+  .catalogue-card--featured {
+    grid-template-columns: 1fr;
+  }
+}
+
+.catalogue-card--featured .catalogue-cover {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 13.5rem;
+  padding: 1.35rem;
+  background: #0d0d0f;
+  border-bottom: none;
+  border-right: 1px solid var(--pulse-border);
+}
+
+@media (max-width: 680px) {
+  .catalogue-card--featured .catalogue-cover {
+    flex-direction: row;
+    align-items: flex-end;
+    min-height: 8.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--pulse-border);
+  }
+}
+
+.catalogue-card--featured .catalogue-cover-bpm {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f7f6f2;
+}
+
+.catalogue-card--featured .catalogue-card-body {
+  padding: 1.5rem;
+  align-content: space-between;
+}
+
+.catalogue-card--featured h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  letter-spacing: -0.035em;
+}
+
 .catalogue-cover {
   position: relative;
   display: flex;
@@ -115,6 +197,25 @@
   padding: 1.15rem 1.25rem;
   background: var(--pulse-bg);
   border-bottom: 1px solid var(--pulse-border);
+}
+
+.catalogue-cover-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.catalogue-card--featured .catalogue-cover-meta {
+  align-items: flex-start;
+}
+
+.catalogue-featured-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pulse-accent);
 }
 
 .catalogue-cover-bpm {
@@ -181,7 +282,7 @@
   border-top: 1px solid var(--pulse-border);
 }
 
-/* Precision 3-bar difficulty meter in obsidian ink (accent stays strictly on the Play CTA). */
+/* Precision 3-bar difficulty meter in obsidian ink. */
 .catalogue-dots {
   display: inline-flex;
   align-items: center;
@@ -211,7 +312,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.35rem;
-  padding: 0 1.15rem;
+  padding: 0 1.2rem;
   border-radius: var(--pulse-radius-sm);
   background: var(--pulse-accent);
   color: #ffffff;

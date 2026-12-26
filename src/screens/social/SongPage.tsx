@@ -47,36 +47,46 @@ export default function SongPage(): ReactElement {
   return (
     <section className="social-page song-page" aria-labelledby="song-title">
       <Link className="group-back" to="/dances">← All songs</Link>
-      <header className="song-head">
-        <DanceCover title={dance.title} artist={artist} coverUrl={dance.coverUrl} size="lg" />
-        <div className="song-head-text">
-          <h1 id="song-title">{dance.title}</h1>
-          {artist && <p className="song-artist">{artist}</p>}
-          <p className="song-meta">
-            <span>{dance.genre} · {formatDanceLength(dance.lengthSec)} · {dance.bpm} BPM</span>
-            <span className="badge">{INTENSITY_LABELS[danceIntensity(dance)]}</span>
-          </p>
-        </div>
-      </header>
 
-      <section className="card social-panel" aria-labelledby="song-start">
-        <h2 id="song-start">Start</h2>
-        <Link className="btn btn-primary song-start" to={`/dance/${encodeURIComponent(dance.id)}/ready`}>Start dance</Link>
-        {profile && <p className="social-meta">{MODE_LINES[profile.mode]}</p>}
+      <section className="song-hero" aria-labelledby="song-start">
+        <header className="song-head">
+          <DanceCover title={dance.title} artist={artist} coverUrl={dance.coverUrl} size="lg" />
+          <div className="song-head-text">
+            <p className="song-eyebrow">STUDIO TRACK</p>
+            <h1 id="song-title">{dance.title}</h1>
+            {artist && <p className="song-artist">{artist}</p>}
+            <p className="song-meta">
+              <span>{dance.genre} · {formatDanceLength(dance.lengthSec)} · {dance.bpm} BPM</span>
+              <span className="badge song-intensity-badge">{INTENSITY_LABELS[danceIntensity(dance)]}</span>
+            </p>
+          </div>
+        </header>
+
+        <div className="song-hero-action">
+          <h2 id="song-start" className="song-sr-only">Start</h2>
+          <Link className="btn btn-primary song-start" to={`/dance/${encodeURIComponent(dance.id)}/ready`}>Start dance</Link>
+          {profile && <p className="song-mode-line">{MODE_LINES[profile.mode]}</p>}
+        </div>
       </section>
 
       {kcal && (
-        <section className="card social-panel" aria-labelledby="song-kcal">
-          <h2 id="song-kcal">Estimated calories</h2>
-          <p className="song-kcal">{formatKcalRange(kcal)}</p>
-          <p className="social-meta">A rough guide for this song. Your real estimate uses your watch and profile.</p>
+        <section className="card social-panel song-kcal-card" aria-labelledby="song-kcal">
+          <div className="song-kcal-row">
+            <div className="song-kcal-copy">
+              <h2 id="song-kcal">Estimated calories</h2>
+              <p className="social-meta">A rough guide for this song. Your real estimate uses your watch and profile.</p>
+            </div>
+            <p className="song-kcal">{formatKcalRange(kcal)}</p>
+          </div>
         </section>
       )}
 
       <section className="card social-panel" aria-labelledby="song-board">
-        <h2 id="song-board">Leaderboard</h2>
-        <p className="social-meta">Best finished run per dancer, all-time.</p>
-        {top.length === 0 ? <p>No scores yet. Be the first!</p> : (
+        <div className="song-board-head">
+          <h2 id="song-board">Leaderboard</h2>
+          <p className="social-meta">Best finished run per dancer, all-time.</p>
+        </div>
+        {top.length === 0 ? <p className="social-meta">No scores yet. Be the first!</p> : (
           <RankingTable
             label={`${dance.title} leaderboard`}
             valueHeading="Points"

@@ -8,7 +8,7 @@ import { useRef, useState, type ReactElement } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { accounts, DEMO_EMAIL_DOMAIN, DEMO_PASSWORD } from "../../auth/accounts";
 import { isSupabaseConfigured } from "../../lib/supabase";
-import { displayHandle } from "./switcherHelpers";
+import { displayHandle, initialOf } from "./switcherHelpers";
 import "./setup.css";
 
 export default function LoginScreen(): ReactElement {
@@ -49,75 +49,131 @@ export default function LoginScreen(): ReactElement {
   }
 
   return (
-    <main className="profile-setup">
-      <div className="auth-page">
-        <form
-          className="card profile-setup-card"
-          noValidate
-          onSubmit={(e) => {
-            e.preventDefault();
-            void handleSubmit();
-          }}
-        >
-          <h1 className="profile-setup-title">Log in to PULSE</h1>
-          <p className="auth-subtitle">Dance, sweat, share.</p>
-
-          <div className="profile-setup-field">
-            <label className="profile-setup-label" htmlFor="login-email">Email</label>
-            <input
-              id="login-email"
-              className="profile-setup-input"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+    <main className="auth-shell">
+      <div className="auth-split">
+        <aside className="auth-stage" aria-label="PULSE studio overview">
+          <div className="auth-stage-top">
+            <span className="auth-wordmark">
+              <span className="app-brand-dot" aria-hidden="true" />
+              PULSE
+            </span>
+            <span className="auth-stage-tag">DANCE TELEMETRY</span>
           </div>
-          <div className="profile-setup-field">
-            <label className="profile-setup-label" htmlFor="login-password">Password</label>
-            <input
-              id="login-password"
-              ref={passwordRef}
-              className="profile-setup-input"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              aria-invalid={wrong ? true : undefined}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-
-          {wrong && (
-            <p className="profile-setup-error" role="alert">
-              {accounts.lastError?.() ?? "Email or password is incorrect."}
+          <div className="auth-stage-copy">
+            <p className="auth-stage-headline">Every beat.<br />Tracked live.</p>
+            <p className="auth-stage-lead">
+              Real-time camera motion tracking paired with heart-rate effort zones — built for dancers, on-device.
             </p>
-          )}
-
-          <div className="profile-setup-actions">
-            <button type="submit" className="btn btn-primary" disabled={checking}>{checking ? "Logging in…" : "Log in"}</button>
           </div>
-
-          <Link className="auth-link" to="/signup">New here? Create an account</Link>
-          {!isSupabaseConfigured() && (
-            <p className="profile-setup-helper">
-              Demo accounts: {"{handle}"}@{DEMO_EMAIL_DOMAIN} · password {DEMO_PASSWORD}
-            </p>
-          )}
-        </form>
-
-        {list.length > 0 && (
-          <section className="auth-accounts" aria-labelledby="auth-accounts-title">
-            <h2 id="auth-accounts-title" className="auth-accounts-title">Accounts on this laptop</h2>
-            <div className="auth-accounts-list">
-              {list.map((a) => (
-                <button key={a.profileId} type="button" className="btn btn-secondary auth-account" onClick={() => pick(a.email)}>
-                  <strong>{a.displayName}</strong>
-                  <span className="profile-switcher-handle">{displayHandle(a.handle)}</span>
-                </button>
-              ))}
+          <dl className="auth-stage-specs">
+            <div>
+              <dt>Tracking</dt>
+              <dd>On-device</dd>
             </div>
-          </section>
-        )}
+            <div>
+              <dt>Modes</dt>
+              <dd>Standing &amp; Seated</dd>
+            </div>
+            <div>
+              <dt>Clock</dt>
+              <dd>Audio-locked</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div className="auth-panel-col">
+          <form
+            className="card auth-form-card"
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleSubmit();
+            }}
+          >
+            <header className="auth-form-head">
+              <p className="auth-eyebrow">WELCOME BACK</p>
+              <h1 className="profile-setup-title">Log in to PULSE</h1>
+              <p className="auth-subtitle">Dance, sweat, share.</p>
+            </header>
+
+            <div className="auth-fields">
+              <div className="profile-setup-field">
+                <label className="profile-setup-label" htmlFor="login-email">Email</label>
+                <input
+                  id="login-email"
+                  className="profile-setup-input"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@studio.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div className="profile-setup-field">
+                <label className="profile-setup-label" htmlFor="login-password">Password</label>
+                <input
+                  id="login-password"
+                  ref={passwordRef}
+                  className="profile-setup-input"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  aria-invalid={wrong ? true : undefined}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+            </div>
+
+            {wrong && (
+              <p className="profile-setup-error" role="alert">
+                {accounts.lastError?.() ?? "Email or password is incorrect."}
+              </p>
+            )}
+
+            <div className="auth-submit-row">
+              <button type="submit" className="btn btn-primary auth-submit-btn" disabled={checking}>
+                {checking ? "Logging in…" : "Log in"}
+              </button>
+            </div>
+
+            <div className="auth-form-foot">
+              <Link className="auth-link" to="/signup">New here? Create an account</Link>
+              <Link className="auth-link-muted" to="/who">Switch dancer →</Link>
+            </div>
+
+            {!isSupabaseConfigured() && (
+              <p className="auth-demo-note">
+                Demo accounts: {"{handle}"}@{DEMO_EMAIL_DOMAIN} · password {DEMO_PASSWORD}
+              </p>
+            )}
+          </form>
+
+          {list.length > 0 && (
+            <section className="card auth-accounts" aria-labelledby="auth-accounts-title">
+              <div className="auth-accounts-head">
+                <h2 id="auth-accounts-title" className="auth-accounts-title">Accounts on this laptop</h2>
+                <span className="auth-accounts-count">{list.length}</span>
+              </div>
+              <div className="auth-accounts-list">
+                {list.map((a) => (
+                  <button
+                    key={a.profileId}
+                    type="button"
+                    className="auth-account-row"
+                    onClick={() => pick(a.email)}
+                  >
+                    <span className="auth-account-avatar" aria-hidden="true">{initialOf(a.displayName)}</span>
+                    <span className="auth-account-meta">
+                      <strong>{a.displayName}</strong>
+                      <span className="profile-switcher-handle">{displayHandle(a.handle)}</span>
+                    </span>
+                    <span className="auth-account-arrow" aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       </div>
     </main>
   );

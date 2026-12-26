@@ -35,11 +35,12 @@ export default function Catalogue(): ReactElement {
   const [filter, setFilter] = useState<DifficultyFilter>("all");
   const [profile, setProfile] = useState(() => store.getActiveProfile());
 
-  // Popular only (the council cut "For You": with four songs it means nothing).
   const dances = store.listDances();
   const visibleDances = [...dances]
     .sort((a, b) => b.popularity - a.popularity)
     .filter((dance) => filter === "all" || dance.difficulty === filter);
+
+  const showFeatured = filter === "all" && visibleDances.length >= 2;
 
   function chooseMode(mode: PosturalMode): void {
     if (!profile || profile.mode === mode) return;
@@ -51,7 +52,10 @@ export default function Catalogue(): ReactElement {
   return (
     <section className="catalogue" aria-labelledby="catalogue-title">
       <header className="catalogue-head">
-        <h1 id="catalogue-title">Pick a song</h1>
+        <div className="catalogue-head-copy">
+          <p className="catalogue-eyebrow">STUDIO TRACKLIST</p>
+          <h1 id="catalogue-title">Pick a song</h1>
+        </div>
         {profile && (
           <div className="catalogue-mode">
             <div className="mode-toggle" role="radiogroup" aria-label="How you'll dance" aria-describedby="catalogue-mode-note">
@@ -69,48 +73,60 @@ export default function Catalogue(): ReactElement {
         )}
       </header>
 
-      <div className="catalogue-chips" role="group" aria-label="Difficulty">
-        {(["all", ...difficulties] as const).map((d) => (
-          <button
-            key={d}
-            type="button"
-            className="catalogue-chip"
-            aria-pressed={filter === d}
-            onClick={() => setFilter(d)}
-          >
-            {d === "all" ? "All" : difficultyLabels[d]}
-          </button>
-        ))}
+      <div className="catalogue-toolbar">
+        <div className="catalogue-chips" role="group" aria-label="Difficulty">
+          {(["all", ...difficulties] as const).map((d) => (
+            <button
+              key={d}
+              type="button"
+              className="catalogue-chip"
+              aria-pressed={filter === d}
+              onClick={() => setFilter(d)}
+            >
+              {d === "all" ? "All" : difficultyLabels[d]}
+            </button>
+          ))}
+        </div>
+        <span className="catalogue-count">
+          {visibleDances.length} {visibleDances.length === 1 ? "track" : "tracks"}
+        </span>
       </div>
 
       {visibleDances.length ? (
         <ul className="catalogue-grid">
-          {visibleDances.map((dance) => {
+          {visibleDances.map((dance, index) => {
             const artist = danceArtist(dance);
+            const isFeatured = showFeatured && index === 0;
             return (
-            <li key={dance.id}>
-              <Link className="catalogue-card" to={`/dances/${encodeURIComponent(dance.id)}`}>
-                <div className="catalogue-cover">
-                  <DanceCover title={dance.title} artist={artist} coverUrl={dance.coverUrl} size="lg" />
-                  <span className="catalogue-cover-bpm">{dance.bpm} BPM</span>
-                </div>
-                <span className="catalogue-card-body">
-                  <span className="catalogue-card-text">
-                    <h2>{dance.title}</h2>
-                    {artist && <span className="catalogue-card-artist">{artist}</span>}
-                    <span className="catalogue-genre">{dance.genre} · {formatDanceLength(dance.lengthSec)}</span>
+              <li key={dance.id} className={isFeatured ? "catalogue-item-featured" : undefined}>
+                <Link
+                  className={`catalogue-card${isFeatured ? " catalogue-card--featured" : ""}`}
+                  to={`/dances/${encodeURIComponent(dance.id)}`}
+                >
+                  <div className="catalogue-cover">
+                    <DanceCover title={dance.title} artist={artist} coverUrl={dance.coverUrl} size="lg" />
+                    <div className="catalogue-cover-meta">
+                      {isFeatured && <span className="catalogue-featured-tag">TOP TRACK</span>}
+                      <span className="catalogue-cover-bpm">{dance.bpm} BPM</span>
+                    </div>
+                  </div>
+                  <span className="catalogue-card-body">
+                    <span className="catalogue-card-text">
+                      <h2>{dance.title}</h2>
+                      {artist && <span className="catalogue-card-artist">{artist}</span>}
+                      <span className="catalogue-genre">{dance.genre} · {formatDanceLength(dance.lengthSec)}</span>
+                    </span>
+                    <span className="catalogue-workout">
+                      <span className="badge">{INTENSITY_LABELS[danceIntensity(dance)]}</span>
+                      {profile?.mode === "seated" && <span className="badge catalogue-seated">Seated · upper body</span>}
+                    </span>
+                    <span className="catalogue-card-footer">
+                      <DifficultyDots level={dance.difficulty} />
+                      <span className="catalogue-play">Play</span>
+                    </span>
                   </span>
-                  <span className="catalogue-workout">
-                    <span className="badge">{INTENSITY_LABELS[danceIntensity(dance)]}</span>
-                    {profile?.mode === "seated" && <span className="badge catalogue-seated">Seated · upper body</span>}
-                  </span>
-                  <span className="catalogue-card-footer">
-                    <DifficultyDots level={dance.difficulty} />
-                    <span className="catalogue-play">Play</span>
-                  </span>
-                </span>
-              </Link>
-            </li>
+                </Link>
+              </li>
             );
           })}
         </ul>
