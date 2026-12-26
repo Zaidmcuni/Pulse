@@ -3,13 +3,13 @@
  * Purpose: App entry point; initializes store before rendering React
  */
 
+import "./index.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { accounts } from "./auth/accounts";
 import { store } from "./data/store";
-import "./index.css";
 
 async function bootstrap(): Promise<void> {
   const rootEl = document.getElementById("root");

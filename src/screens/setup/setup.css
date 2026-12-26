@@ -747,40 +747,70 @@
 
 .who {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.75rem;
   width: 100%;
-  max-width: 52rem;
+  max-width: 54rem;
   margin: 0 auto;
-  padding: clamp(1.5rem, 6vw, 4rem) 0 2rem;
+  padding: clamp(1.25rem, 4vw, 3rem) 0 2.5rem;
 }
 
 .who-head {
   display: grid;
-  gap: 0.5rem;
-  text-align: center;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: var(--pulse-radius);
+  background: #0d0d0f;
+  color: #f7f6f2;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.who-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .who-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0;
-  color: var(--pulse-accent);
+  color: #f7f6f2;
+  font-family: var(--pulse-font-display);
+  font-size: 1.15rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: -0.04em;
+}
+
+.who-tag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(247, 246, 242, 0.72);
 }
 
 .who-title {
-  margin: 0;
-  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  margin: 0.25rem 0 0;
+  font-size: clamp(2.1rem, 6vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #ffffff;
 }
 
 .who-pitch {
   margin: 0;
-  color: var(--pulse-muted);
-  font-size: 1.125rem;
+  color: rgba(247, 246, 242, 0.74);
+  font-size: 1rem;
 }
 
 .who-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
   gap: 0.875rem;
   margin: 0;
   padding: 0;
@@ -794,21 +824,19 @@
   gap: 0.35rem;
   width: 100%;
   height: 100%;
-  padding: 1.25rem 0.75rem 1rem;
+  padding: 1.35rem 0.85rem 1.1rem;
   border: 1px solid var(--pulse-border);
-  border-radius: 1.125rem;
+  border-radius: var(--pulse-radius);
   background: var(--pulse-surface);
   color: var(--pulse-text);
   font: inherit;
   text-align: center;
   cursor: pointer;
-  box-shadow: var(--pulse-shadow-sm);
-  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+  transition: border-color 140ms ease, transform 120ms ease;
 }
 
 .who-tile:hover {
-  border-color: var(--pulse-accent-200);
-  box-shadow: var(--pulse-shadow-md);
+  border-color: rgba(17, 17, 19, 0.32);
 }
 
 .who-tile:active {
@@ -818,7 +846,7 @@
 .who-tile.is-active,
 .who-tile.is-asking {
   border-color: var(--pulse-accent);
-  box-shadow: inset 0 0 0 1px var(--pulse-accent), var(--pulse-shadow-sm);
+  box-shadow: inset 0 0 0 1px var(--pulse-accent);
 }
 
 .who-avatar {

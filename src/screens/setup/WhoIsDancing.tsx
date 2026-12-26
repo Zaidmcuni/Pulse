@@ -118,7 +118,13 @@ export default function WhoIsDancing(): ReactElement {
   return (
     <main className="who">
       <header className="who-head">
-        <p className="who-brand">PULSE</p>
+        <div className="who-head-top">
+          <p className="who-brand">
+            <span className="app-brand-dot" aria-hidden="true" />
+            PULSE
+          </p>
+          <span className="who-tag">STUDIO CHECK-IN</span>
+        </div>
         <h1 className="who-title">Who&rsquo;s dancing?</h1>
         <p className="who-pitch">Dance along to a song. Your webcam and watch score you.</p>
       </header>
